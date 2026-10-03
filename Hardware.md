@@ -48,6 +48,77 @@ The resulting OpenWrt UBI layout on the verified unit is:
 
 The UBI device reported 512 total LEBs, 0 bad PEBs and 19 PEBs reserved for bad-block handling.
 
+## Opening the enclosure
+
+The verified first-installation path requires access to the stock U-Boot serial console, so the enclosure must be opened.
+
+![CF-WR630AX underside showing the four recessed enclosure screws](images/back.jpg)
+
+*Underside of the CF-WR630AX. The four recessed screws must be removed before opening the enclosure. Device-specific serial number, MAC address and QR-code data are obscured in this documentation image.*
+
+1. Disconnect the router from its DC power supply.
+2. Remove the four recessed screws from the underside of the enclosure.
+3. Release the plastic retaining clips around the perimeter of the bottom cover.
+4. Lift the cover carefully to expose the PCB.
+
+The retaining clips are part of the plastic enclosure. Release them gently rather than forcing the two halves apart.
+
+![Inside of the enclosure cover showing the retaining clips](images/top.jpg)
+
+*Inside view of the enclosure cover, showing the plastic retaining clips around the perimeter.*
+
+Once opened, the PCB, heatsink, antenna wiring and UART header are directly accessible.
+
+![Opened CF-WR630AX enclosure](images/inside.png)
+
+*Opened CF-WR630AX showing the PCB, heatsink and antenna wiring.*
+
+## UART
+
+The UART header is located next to the heatsink.
+
+![CF-WR630AX PCB with the UART header highlighted](images/bord.jpg)
+
+*PCB overview with the UART header highlighted in red.*
+
+The PCB silkscreen labels the four pads:
+
+```text
+VCC  GND  RX  TX
+```
+
+![CF-WR630AX UART header close-up](images/uart.jpg)
+
+*UART header close-up. The PCB silkscreen identifies the pads as VCC, GND, RX and TX.*
+
+> [!CAUTION]
+> The UART uses **3.3 V TTL signalling**, but the USB-UART adapter must **not** power the router.
+> Connect **GND, RX and TX only**. Leave **VCC completely disconnected**.
+
+USB-UART wiring:
+
+```text
+Router TX  -> USB-UART RX
+Router RX  -> USB-UART TX
+Router GND <-> USB-UART GND
+VCC        -> DO NOT CONNECT
+```
+
+Serial settings:
+
+```text
+115200 baud
+8 data bits
+no parity
+1 stop bit
+```
+
+The router is powered from its normal DC power supply while the USB-UART adapter provides only the serial connection.
+
+The tested first-installation path uses this UART connection to interrupt U-Boot autoboot, load the OpenWrt initramfs image over TFTP, and boot OpenWrt entirely from RAM before any NAND write is performed.
+
+Direct installation from the stock COMFAST web interface has **not** been verified.
+
 ## U-Boot
 
 Observed bootloader:
@@ -138,20 +209,3 @@ band@1 {
 The NVMEM implementation was first tested in initramfs build #4, re-verified after permanent NAND installation, and verified again on the current-main RAM port. Linux assigned each radio the exact MAC stored in its respective Factory cell.
 
 The original support used a runtime hotplug rule for `phy1` that read `Factory + 0x8000` and then incremented that address. Hardware verification showed that this produced an address different from the value actually stored in Factory. The per-band NVMEM definition removes that workaround and uses the stored secondary address directly.
-
-## WR632AX relationship
-
-OpenWrt's later CF-WR632AX support uses the same two Wi-Fi MAC offsets, `0x4` and `0x8000`. That is useful evidence for a shared COMFAST/MediaTek Factory-data convention.
-
-It is **not** evidence that the firmware images are interchangeable.
-
-Notable WR632AX differences include:
-
-- 512 MiB RAM
-- different Ethernet topology
-- 2.5G WAN
-- USB
-- cooling fan
-- different enclosure/front-panel hardware
-
-Treat WR630AX and WR632AX as separate devices unless a specific component/layout has been independently verified.
