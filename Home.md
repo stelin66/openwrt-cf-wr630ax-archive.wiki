@@ -1,3 +1,4 @@
+
 # COMFAST CF-WR630AX — OpenWrt hardware verification
 
 ![Initramfs build](https://github.com/stelin66/openwrt-cf-wr630ax-archive/actions/workflows/build-cf-wr630ax-initramfs.yml/badge.svg)
