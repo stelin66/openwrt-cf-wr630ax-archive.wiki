@@ -659,7 +659,7 @@ Result: the tested current-main sysupgrade path replaced the OpenWrt UBI system 
 
 ## Upstream-submission validation — 2026-10-03
 
-A separate upstream-candidate branch in Stefan's OpenWrt fork was validated with a dedicated GitHub Actions workflow before any pull request was opened.
+A separate upstream-candidate branch in My OpenWrt fork was validated with a dedicated GitHub Actions workflow before any pull request was opened.
 
 The first three validation attempts did not produce a usable artifact. The decisive failure in attempt 3 was not a DTS compilation failure: the WR630AX DTB was built successfully, but the later FIT step received an empty DTS filename and tried to open `image-.dtb`.
 
