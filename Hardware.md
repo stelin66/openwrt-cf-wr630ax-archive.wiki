@@ -69,7 +69,7 @@ The retaining clips are part of the plastic enclosure. Release them gently rathe
 
 Once opened, the PCB, heatsink, antenna wiring and UART header are directly accessible.
 
-![Opened CF-WR630AX enclosure](images/inside.png)
+![Opened CF-WR630AX enclosure](stelin66/openwrt-cf-wr630ax-archive/main/wiki-source/images/images/inside.png)
 
 *Opened CF-WR630AX showing the PCB, heatsink and antenna wiring.*
 
