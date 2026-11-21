@@ -13,6 +13,6 @@
 
 ---
 
-**Status:** historical NAND install verified / current-main RAM-tested
+**Status:** permanent NAND install verified (current main, kernel 6.18.52)
 
 ⚠️ Preserve the NAND **Factory** partition.
