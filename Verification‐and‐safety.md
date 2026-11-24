@@ -1,5 +1,7 @@
 # Verification and safety
 
+> **Historical record.** This page documents the RAM-only testing phase before permanent installation was verified. For the verified NAND installation and current safety guidance, see [Verification and safety](https://github.com/stelin66/openwrt-cf-wr630ax-archive/wiki/Verification-and-safety).
+
 The working rule for this project is: **verify in RAM first, write flash last**.
 
 ## What has been verified
