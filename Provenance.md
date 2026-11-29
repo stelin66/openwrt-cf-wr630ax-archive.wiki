@@ -63,7 +63,7 @@ Device-support commit identity:
 
 - **Author:** `Stefan Lindholm <github@stli.se>`
 - **Committer:** `Stefan Lindholm <github@stli.se>`
-- **Current device-support commit:** `a91f9af3478fa78760f59897f90a1f3376466f0d`
+- **Current device-support commit:** `2549b92e4a36eb209a5196fc2c42d53c707c3fdd`
 - **Original WR630AX device-support author:** `dingjie <DW22965391@outlook.com>`
 - **Earlier PR submitter:** `ddf29` in OpenWrt PR #20654
 
