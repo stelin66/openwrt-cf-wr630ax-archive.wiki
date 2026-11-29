@@ -686,7 +686,10 @@ correction changed the commit object only; the source tree remained
 The PR head is now `2549b92e4a36eb209a5196fc2c42d53c707c3fdd`.
 The current device-support commit includes `label-mac-device = &gmac0;`
 and `led-running = &led_mesh;`. Commit `a8dfb7d` passed all three PR build
-workflows before the running LED alias was added. The SHA256 checksums below apply to the earlier
+workflows before the running LED alias was added.
+The new `led-running` behavior has not yet been verified on the physical CF-WR630AX.
+
+The SHA256 checksums below apply to the earlier
 validation images built before the label MAC alias was added.
 
 ```text
